@@ -60,7 +60,6 @@
                         @empty
                         <div class="flex flex-col items-center justify-center gap-3 py-10 text-center border border-dashed border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/40">
                             <span class="material-symbols-outlined text-4xl text-slate-400">restaurant_menu</span>
-
                             <p class="text-slate-600 dark:text-slate-300 font-semibold">
                                 No menu items yet
                             </p>
@@ -87,87 +86,11 @@
                             </div>
                         </div>
                     </div>
+                    <a href="{{ route('reservation.create', $restaurant->id) }}" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all shadow-lg shadow-primary/20 mt-4">
+                        Reserve a Table
+                    </a>
                 </div>
             </div>
-        </div>
-        <aside class="lg:w-[360px] mt-10">
-            <div class="sticky top-24">
-                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-6">
-                    <h4 class="text-[#0d141b] dark:text-white text-xl font-bold mb-6">Make a Reservation</h4>
-                    <div class="flex flex-col gap-4">
-                        <div>
-                            <label class="text-sm font-bold mb-2 block dark:text-slate-300">Party Size</label>
-                            <div class="relative">
-                                <select class="form-select w-full rounded-lg border-slate-300 dark:border-slate-700 bg-transparent py-3 pl-4 pr-10 appearance-none focus:ring-primary focus:border-primary">
-                                    <option>2 People</option>
-                                    <option>3 People</option>
-                                    <option>4 People</option>
-                                    <option>5+ People</option>
-                                </select>
-                                <span class="material-symbols-outlined absolute right-3 top-3 text-slate-400 pointer-events-none">expand_more</span>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="text-sm font-bold mb-2 block dark:text-slate-300">Date</label>
-                                <div class="relative">
-                                    <input class="form-input w-full rounded-lg border-slate-300 dark:border-slate-700 bg-transparent py-3 pl-4 focus:ring-primary focus:border-primary" type="text" value="Oct 24, 2023" />
-                                    <span class="material-symbols-outlined absolute right-3 top-3 text-slate-400 pointer-events-none text-xl">calendar_today</span>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-sm font-bold mb-2 block dark:text-slate-300">Time</label>
-                                <div class="relative">
-                                    <select class="form-select w-full rounded-lg border-slate-300 dark:border-slate-700 bg-transparent py-3 pl-4 pr-10 appearance-none focus:ring-primary focus:border-primary">
-                                        <option>7:00 PM</option>
-                                        <option>7:30 PM</option>
-                                        <option>8:00 PM</option>
-                                        <option>8:30 PM</option>
-                                    </select>
-                                    <span class="material-symbols-outlined absolute right-3 top-3 text-slate-400 pointer-events-none">schedule</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all shadow-lg shadow-primary/20 mt-4">
-                            Reserve a Table
-                        </button>
-                        <p class="text-xs text-center text-[#4c739a] dark:text-slate-500 mt-2">No credit card required to book</p>
-                    </div>
-                    <hr class="my-6 border-slate-200 dark:border-slate-700" />
-                    <div class="flex flex-col gap-4">
-                        <div class="flex items-start gap-3">
-                            <span class="material-symbols-outlined text-primary">location_on</span>
-                            <div>
-                                <p class="font-bold text-sm dark:text-white">123 French Quarter Ave</p>
-                                <p class="text-sm text-[#4c739a] dark:text-slate-400">Upper East Side, NY 10021</p>
-                                <a class="text-primary text-xs font-bold hover:underline" href="#">Get Directions</a>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="material-symbols-outlined text-primary">call</span>
-                            <p class="text-sm font-medium dark:text-slate-300">(212) 555-0198</p>
-                        </div>
-                        <div class="rounded-lg overflow-hidden h-32 w-full mt-2 grayscale">
-                            <div class="w-full h-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-400" data-location="New York City" style="">
-                                <span class="material-symbols-outlined text-4xl">map</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="mt-6 bg-primary/10 rounded-xl p-4 border border-primary/20">
-                    <div class="flex gap-3">
-                        <span class="material-symbols-outlined text-primary">loyalty</span>
-                        <div>
-                            <p class="text-sm font-bold text-primary">Points Booster</p>
-                            <p class="text-xs text-primary/80">Earn 500 bonus points for dining here this month!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
         </div>
     </main>
-    </body>
-
-    </html>
 </x-app-layout>

@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('restaurant_closures', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('restaurant_id')->constrained()->cascadeOnDelete();
+            $table->date('date');
+            $table->time('start_time')->nullable();
+            $table->time('end_time')->nullable();
+            $table->boolean('is_full_day')->default(true);
+            $table->string('reason')->nullable();
+            $table->timestamps();
+
+            $table->index(['restaurant_id', 'date']);
+            $table->unique(['restaurant_id', 'date', 'start_time', 'end_time'], 'restaurant_closures_unique_range');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('restaurant_closures');
+    }
+};

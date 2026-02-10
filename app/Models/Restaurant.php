@@ -22,8 +22,33 @@ class Restaurant extends Model
         return $this->belongsTo(Restaurateur::class);
     }
 
-        public function photos()
+    public function photos()
     {
         return $this->morphMany(Photo::class, 'imageable');
+    }
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    public function hours()
+    {
+        return $this->hasMany(RestaurantHour::class);
+    }
+
+    public function closures()
+    {
+        return $this->hasMany(RestaurantClosure::class);
+    }
+
+    public function availabilitySlots()
+    {
+        return $this->hasMany(AvailabilitySlot::class);
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(RestaurantNotification::class);
     }
 }
